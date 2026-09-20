@@ -1,85 +1,91 @@
-<!Doctype html>
+<!DOCTYPE html>
 <html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="World Clock - поточний час у різних містах світу.">
+    <title>World Clock - Головна</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+    <header class="site-header">
+        <a class="site-logo" href="index.html">World Clock</a>
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="World Clock - поточний час у різних містах світу.">
-        <title>World Clock</title>
+        <nav aria-label="Головна навігація">
+            <ul class="site-nav">
+                <li><a href="index.html" aria-current="page">Головна</a></li>
+                <li><a href="cities.html">Міста</a></li>
+                <li><a href="contact.html">Зворотний зв'язок</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-
-    <body>
-
-        <main class="clock-page">
-
-            <section class="clock-card" aria-labelledby="page-title">
-
+    <main>
+        <section class="clock-page" aria-labelledby="page-title">
+            <div class="clock-card">
                 <p class="eyebrow">WORLD CLOCK</p>
-
                 <h1 id="page-title">Час у світі</h1>
+                <p>Переглядайте поточний час у різних містах світу.</p>
 
                 <label class="city-label" for="city-select">
                     Оберіть місто
                 </label>
 
-                <select id="city-select" aria-label="Виберіть місто">
-                    <option value="Europe/Kyiv">
-                        Київ, Україна
-                    </option>
-
-                    <option value="Europe/London">
-                        Лондон, Велика Британія
-                    </option>
-
-                    <option value="Europe/Paris">
-                        Париж, Франція
-                    </option>
-
-                    <option value="Europe/Vienna">
-                        Відень, Австрія
-                    </option>
-
-                    <option value="America/New_York">
-                        Нью-Йорк, США
-                    </option>
-
-                    <option value="America/Los_Angeles">
-                        Лос-Анджелес, США
-                    </option>
-
-                    <option value="Asia/Tokyo">
-                        Токіо, Японія
-                    </option>
-
-                    <option value="Asia/Shanghai">
-                        Шанхай, Китай
-                    </option>
-
-                    <option value="Australia/Sydney">
-                        Сідней, Австралія
-                    </option>
+                <select id="city-select" name="city">
+                    <option value="Europe/Kyiv">Київ, Україна</option>
+                    <option value="Europe/London">Лондон, Велика Британія</option>
+                    <option value="Europe/Paris">Париж, Франція</option>
+                    <option value="Europe/Vienna">Відень, Австрія</option>
+                    <option value="America/New_York">Нью-Йорк, США</option>
+                    <option value="America/Los_Angeles">Лос-Анджелес, США</option>
+                    <option value="Asia/Tokyo">Токіо, Японія</option>
+                    <option value="Asia/Shanghai">Шанхай, Китай</option>
+                    <option value="Australia/Sydney">Сідней, Австралія</option>
                 </select>
 
-                <div
-                    class="clock"
-                    id="clock"
-                    aria-live="polite"
-                >
+                <div class="clock" id="clock" aria-label="Поточний час">
                     00:00:00
                 </div>
+                <p class="date" id="date">Дата завантажується</p>
+            </div>
+        </section>
 
-                <p class="date" id="date">
-                    —
-                </p>
+        <section class="content-section" aria-labelledby="about-title">
+            <h2 id="about-title">Про проєкт</h2>
+            <p>
+                World Clock - вебзастосунок для перегляду часу
+                в різних часових поясах.
+            </p>
 
-            </section>
+            <h3>Основні можливості</h3>
+            <ul>
+                <li>Перегляд поточного часу та дати.</li>
+                <li>Вибір міста зі списку.</li>
+                <li>Автоматичне оновлення часу щосекунди.</li>
+                <li>Підтримка міст у різних країнах світу.</li>
+            </ul>
+        </section>
 
-        </main>
+        <section class="content-section" aria-labelledby="world-image-title">
+            <h2 id="world-image-title">Час у різних куточках світу</h2>
+            <figure class="project-figure">
+                <img
+                    src="images/world-timezones.png"
+                    alt="Ілюстрація Землі з годинниками, що показують час у різних часових поясах"
+                    width="600"
+                    loading="lazy"
+                >
+                <figcaption>
+                    Світові часові пояси допомагають порівнювати місцевий час у різних містах.
+                </figcaption>
+            </figure>
+        </section>
+    </main>
 
-        <script src="js/script.js" defer></script>
+    <footer class="site-footer">
+        <p>&copy; 2026 World Clock</p>
+    </footer>
 
-    </body>
-
+    <script src="js/script.js" defer></script>
+</body>
 </html>

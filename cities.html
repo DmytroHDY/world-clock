@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Список міст і часових поясів World Clock.">
+    <title>World Clock - Міста</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cities-page">
+    <header class="site-header">
+        <a class="site-logo" href="index.html">World Clock</a>
+
+        <nav aria-label="Головна навігація">
+            <ul class="site-nav">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="cities.html" aria-current="page">Міста</a></li>
+                <li><a href="contact.html">Зворотний зв'язок</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-main">
+        <h1>Міста та часові пояси</h1>
+        <p>
+            Оберіть місто на головній сторінці, щоб переглянути
+            поточний час у відповідному часовому поясі.
+        </p>
+
+        <section class="content-section" aria-labelledby="cities-list-title">
+            <h2 id="cities-list-title">Доступні міста</h2>
+            <ul>
+                <li>Київ, Україна</li>
+                <li>Лондон, Велика Британія</li>
+                <li>Париж, Франція</li>
+                <li>Відень, Австрія</li>
+                <li>Нью-Йорк, США</li>
+                <li>Лос-Анджелес, США</li>
+                <li>Токіо, Японія</li>
+                <li>Шанхай, Китай</li>
+                <li>Сідней, Австралія</li>
+            </ul>
+        </section>
+
+        <section class="content-section" aria-labelledby="timezone-title">
+            <h2 id="timezone-title">Таблиця часових поясів</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption>
+                        Міста та їхні ідентифікатори часових поясів IANA
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Місто</th>
+                            <th scope="col">Країна</th>
+                            <th scope="col">Часовий пояс</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Київ</td>
+                            <td>Україна</td>
+                            <td><code>Europe/Kyiv</code></td>
+                        </tr>
+                        <tr>
+                            <td>Лондон</td>
+                            <td>Велика Британія</td>
+                            <td><code>Europe/London</code></td>
+                        </tr>
+                        <tr>
+                            <td>Париж</td>
+                            <td>Франція</td>
+                            <td><code>Europe/Paris</code></td>
+                        </tr>
+                        <tr>
+                            <td>Відень</td>
+                            <td>Австрія</td>
+                            <td><code>Europe/Vienna</code></td>
+                        </tr>
+                        <tr>
+                            <td>Нью-Йорк</td>
+                            <td>США</td>
+                            <td><code>America/New_York</code></td>
+                        </tr>
+                        <tr>
+                            <td>Токіо</td>
+                            <td>Японія</td>
+                            <td><code>Asia/Tokyo</code></td>
+                        </tr>
+                        <tr>
+                            <td>Сідней</td>
+                            <td>Австралія</td>
+                            <td><code>Australia/Sydney</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Ідентифікатори часових поясів дають змогу браузеру
+                враховувати відповідні правила місцевого часу.
+            </p>
+        </section>
+
+        <p><a href="index.html">Перейти до світового годинника</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 World Clock</p>
+    </footer>
+</body>
+</html>
