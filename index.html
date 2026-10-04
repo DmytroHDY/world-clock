@@ -6,6 +6,7 @@
     <meta name="description" content="World Clock - поточний час у різних містах світу.">
     <title>World Clock - Головна</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/sidebar.js" defer></script>
 </head>
 <body class="home-page">
     <header class="site-header">
@@ -18,6 +19,18 @@
                 <li><a href="contact.html">Зворотний зв'язок</a></li>
             </ul>
         </nav>
+
+        <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Відкрити меню"
+            aria-controls="mobile-sidebar"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <main>
@@ -81,6 +94,45 @@
             </figure>
         </section>
     </main>
+
+    <aside
+        class="site-sidebar"
+        id="mobile-sidebar"
+        aria-label="Мобільна навігація"
+    >
+        <div class="sidebar-header">
+            <h2>Меню</h2>
+
+            <button
+                class="sidebar-close"
+                type="button"
+                aria-label="Закрити меню"
+            >
+                &times;
+            </button>
+        </div>
+
+        <nav aria-label="Мобільна навігація">
+            <ul class="site-nav">
+                <li>
+                    <a href="index.html">Головна</a>
+                </li>
+                <li>
+                    <a href="cities.html">Міста</a>
+                </li>
+                <li>
+                    <a href="contact.html">Зворотний зв'язок</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <button
+        class="sidebar-backdrop"
+        type="button"
+        aria-label="Закрити меню"
+        tabindex="-1"
+    ></button>
 
     <footer class="site-footer">
         <p>&copy; 2026 World Clock</p>

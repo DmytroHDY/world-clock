@@ -6,6 +6,7 @@
     <meta name="description" content="Список міст і часових поясів World Clock.">
     <title>World Clock - Міста</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/sidebar.js" defer></script>
 </head>
 <body class="cities-page">
     <header class="site-header">
@@ -18,6 +19,18 @@
                 <li><a href="contact.html">Зворотний зв'язок</a></li>
             </ul>
         </nav>
+
+        <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Відкрити меню"
+            aria-controls="mobile-sidebar"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <main class="content-main">
@@ -29,17 +42,53 @@
 
         <section class="content-section" aria-labelledby="cities-list-title">
             <h2 id="cities-list-title">Доступні міста</h2>
-            <ul>
-                <li>Київ, Україна</li>
-                <li>Лондон, Велика Британія</li>
-                <li>Париж, Франція</li>
-                <li>Відень, Австрія</li>
-                <li>Нью-Йорк, США</li>
-                <li>Лос-Анджелес, США</li>
-                <li>Токіо, Японія</li>
-                <li>Шанхай, Китай</li>
-                <li>Сідней, Австралія</li>
-            </ul>
+
+            <div class="city-grid">
+                <article class="city-card">
+                    <h3>Київ</h3>
+                    <p>Україна</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Лондон</h3>
+                    <p>Велика Британія</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Париж</h3>
+                    <p>Франція</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Відень</h3>
+                    <p>Австрія</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Нью-Йорк</h3>
+                    <p>США</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Лос-Анджелес</h3>
+                    <p>США</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Токіо</h3>
+                    <p>Японія</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Шанхай</h3>
+                    <p>Китай</p>
+                </article>
+
+                <article class="city-card">
+                    <h3>Сідней</h3>
+                    <p>Австралія</p>
+                </article>
+            </div>
         </section>
 
         <section class="content-section" aria-labelledby="timezone-title">
@@ -105,6 +154,45 @@
 
         <p><a href="index.html">Перейти до світового годинника</a></p>
     </main>
+
+    <aside
+        class="site-sidebar"
+        id="mobile-sidebar"
+        aria-label="Мобільна навігація"
+    >
+        <div class="sidebar-header">
+            <h2>Меню</h2>
+
+            <button
+                class="sidebar-close"
+                type="button"
+                aria-label="Закрити меню"
+            >
+                &times;
+            </button>
+        </div>
+
+        <nav aria-label="Мобільна навігація">
+            <ul class="site-nav">
+                <li>
+                    <a href="index.html">Головна</a>
+                </li>
+                <li>
+                    <a href="cities.html">Міста</a>
+                </li>
+                <li>
+                    <a href="contact.html">Зворотний зв'язок</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <button
+        class="sidebar-backdrop"
+        type="button"
+        aria-label="Закрити меню"
+        tabindex="-1"
+    ></button>
 
     <footer class="site-footer">
         <p>&copy; 2026 World Clock</p>
