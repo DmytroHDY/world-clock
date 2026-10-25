@@ -3,11 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Список міст і часових поясів World Clock.">
-    <title>World Clock - Міста</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Переглядайте міста світу, шукайте міста за назвою та країною, фільтруйте за регіоном і дізнавайтеся місцевий час.">
+    <meta name="color-scheme" content="light dark">
+
+    <title>World Clock — Міста</title>
+
     <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/style.css">
+
     <script src="js/sidebar.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/cities.js" defer></script>
 </head>
 <body class="cities-page">
     <header class="site-header">
@@ -20,6 +26,16 @@
                 <li><a href="contact.html">Зворотний зв'язок</a></li>
             </ul>
         </nav>
+
+        <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Змінити тему"
+            aria-pressed="false"
+        >
+            <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle__text">Темна тема</span>
+        </button>
 
         <button
             class="menu-toggle"
@@ -35,126 +51,94 @@
     </header>
 
     <main class="content-main">
-        <h1>Міста та часові пояси</h1>
-        <p>
-            Оберіть місто на головній сторінці, щоб переглянути
-            поточний час у відповідному часовому поясі.
-        </p>
-
-        <section class="content-section" aria-labelledby="cities-list-title">
-            <h2 id="cities-list-title">Доступні міста</h2>
-
-            <div class="city-grid">
-                <article class="city-card">
-                    <h3>Київ</h3>
-                    <p>Україна</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Лондон</h3>
-                    <p>Велика Британія</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Париж</h3>
-                    <p>Франція</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Відень</h3>
-                    <p>Австрія</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Нью-Йорк</h3>
-                    <p>США</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Лос-Анджелес</h3>
-                    <p>США</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Токіо</h3>
-                    <p>Японія</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Шанхай</h3>
-                    <p>Китай</p>
-                </article>
-
-                <article class="city-card">
-                    <h3>Сідней</h3>
-                    <p>Австралія</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="content-section" aria-labelledby="timezone-title">
-            <h2 id="timezone-title">Таблиця часових поясів</h2>
-
-            <div class="table-wrapper">
-                <table>
-                    <caption>
-                        Міста та їхні ідентифікатори часових поясів IANA
-                    </caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Місто</th>
-                            <th scope="col">Країна</th>
-                            <th scope="col">Часовий пояс</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Київ</td>
-                            <td>Україна</td>
-                            <td><code>Europe/Kyiv</code></td>
-                        </tr>
-                        <tr>
-                            <td>Лондон</td>
-                            <td>Велика Британія</td>
-                            <td><code>Europe/London</code></td>
-                        </tr>
-                        <tr>
-                            <td>Париж</td>
-                            <td>Франція</td>
-                            <td><code>Europe/Paris</code></td>
-                        </tr>
-                        <tr>
-                            <td>Відень</td>
-                            <td>Австрія</td>
-                            <td><code>Europe/Vienna</code></td>
-                        </tr>
-                        <tr>
-                            <td>Нью-Йорк</td>
-                            <td>США</td>
-                            <td><code>America/New_York</code></td>
-                        </tr>
-                        <tr>
-                            <td>Токіо</td>
-                            <td>Японія</td>
-                            <td><code>Asia/Tokyo</code></td>
-                        </tr>
-                        <tr>
-                            <td>Сідней</td>
-                            <td>Австралія</td>
-                            <td><code>Australia/Sydney</code></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
+        <section class="cities-intro" aria-labelledby="cities-title">
+            <h1 id="cities-title">Міста світу</h1>
             <p>
-                Ідентифікатори часових поясів дають змогу браузеру
-                враховувати відповідні правила місцевого часу.
+                Знайдіть місто, перегляньте інформацію про нього
+                та дізнайтеся місцевий час.
             </p>
         </section>
 
-        <p><a href="index.html">Перейти до світового годинника</a></p>
+        <section class="content-section" aria-labelledby="catalog-title">
+            <h2 id="catalog-title">Каталог міст</h2>
+
+            <div class="cities-controls">
+                <div class="cities-search">
+                    <label for="city-search">Пошук міста</label>
+                    <input
+                        id="city-search"
+                        type="search"
+                        placeholder="Назва, країна або часовий пояс..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="cities-filter">
+                    <label for="continent-filter">Регіон</label>
+                    <select id="continent-filter">
+                        <option value="all">Усі регіони</option>
+                        <option value="europe">Європа</option>
+                        <option value="america">Америка</option>
+                        <option value="asia">Азія</option>
+                        <option value="oceania">Океанія</option>
+                    </select>
+                </div>
+            </div>
+
+            <p
+                class="cities-status"
+                id="cities-status"
+                role="status"
+                aria-live="polite"
+            >
+                Завантаження міст...
+            </p>
+
+            <div
+                class="city-grid"
+                id="city-grid"
+                aria-busy="true"
+            ></div>
+        </section>
     </main>
+
+    <dialog
+        class="city-dialog"
+        id="city-dialog"
+        aria-labelledby="city-dialog-title"
+        aria-describedby="city-dialog-description"
+    >
+        <div class="city-dialog__header">
+            <div>
+                <p class="city-dialog__eyebrow" id="city-dialog-country"></p>
+                <h2 id="city-dialog-title"></h2>
+            </div>
+
+            <button
+                class="city-dialog__close"
+                type="button"
+                aria-label="Закрити інформацію про місто"
+                data-close-dialog
+            >
+                &times;
+            </button>
+        </div>
+
+        <p class="city-dialog__continent" id="city-dialog-continent"></p>
+
+        <div class="city-dialog__time">
+            <span class="city-dialog__time-label">Місцевий час</span>
+            <time id="city-dialog-time"></time>
+            <span id="city-dialog-date"></span>
+        </div>
+
+        <p class="city-dialog__timezone">
+            Часовий пояс:
+            <code id="city-dialog-timezone"></code>
+        </p>
+
+        <p id="city-dialog-description"></p>
+    </dialog>
 
     <aside
         class="site-sidebar"
@@ -175,15 +159,9 @@
 
         <nav aria-label="Мобільна навігація">
             <ul class="site-nav">
-                <li>
-                    <a href="index.html">Головна</a>
-                </li>
-                <li>
-                    <a href="cities.html">Міста</a>
-                </li>
-                <li>
-                    <a href="contact.html">Зворотний зв'язок</a>
-                </li>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="cities.html" aria-current="page">Міста</a></li>
+                <li><a href="contact.html">Зворотний зв'язок</a></li>
             </ul>
         </nav>
     </aside>
