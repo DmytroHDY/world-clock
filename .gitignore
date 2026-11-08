@@ -1,3 +1,9 @@
+dist/
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
 .env
 node_modules/
 .git/
