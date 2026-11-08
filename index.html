@@ -1,159 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="World Clock - поточний час у різних містах світу.">
-    <meta name="color-scheme" content="light dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="World Clock - поточний час у різних містах світу." />
+        <meta name="color-scheme" content="light dark" />
 
-    <title>World Clock - Головна</title>
+        <title>World Clock — Головна</title>
 
-    <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="./css/tokens.css" />
+        <link rel="stylesheet" href="./css/style.css" />
 
-    <script src="js/sidebar.js" defer></script>
-    <script src="js/script.js" defer></script>
-    <script src="js/theme.js" defer></script>
-</head>
-<body class="home-page">
-    <header class="site-header">
-        <a class="site-logo" href="index.html">World Clock</a>
+        <script type="module" src="./src/sidebar.ts"></script>
+        <script type="module" src="./src/theme.ts"></script>
+        <script type="module" src="./src/script.ts"></script>
+    </head>
+    <body class="home-page">
+        <header class="site-header">
+            <a class="site-logo" href="index.html">World Clock</a>
 
-        <nav aria-label="Головна навігація">
-            <ul class="site-nav">
-                <li><a href="index.html" aria-current="page">Головна</a></li>
-                <li><a href="cities.html">Міста</a></li>
-                <li><a href="contact.html">Зворотний зв'язок</a></li>
-            </ul>
-        </nav>
-
-        <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Увімкнути темну тему"
-            aria-pressed="false"
-        >
-            <span class="theme-toggle__icon" aria-hidden="true">☾</span>
-            <span class="theme-toggle__text">Змінити тему</span>
-        </button>
-
-        <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Відкрити меню"
-            aria-controls="mobile-sidebar"
-            aria-expanded="false"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </header>
-
-    <main>
-        <section class="clock-page" aria-labelledby="page-title">
-            <div class="clock-card">
-                <p class="eyebrow">WORLD CLOCK</p>
-                <h1 id="page-title">Час у світі</h1>
-                <p>Переглядайте поточний час у різних містах світу.</p>
-
-                <label class="city-label" for="city-select">
-                    Оберіть місто
-                </label>
-
-                <select id="city-select" name="city">
-                    <option value="Europe/Kyiv">Київ, Україна</option>
-                    <option value="Europe/London">Лондон, Велика Британія</option>
-                    <option value="Europe/Paris">Париж, Франція</option>
-                    <option value="Europe/Vienna">Відень, Австрія</option>
-                    <option value="America/New_York">Нью-Йорк, США</option>
-                    <option value="America/Los_Angeles">Лос-Анджелес, США</option>
-                    <option value="Asia/Tokyo">Токіо, Японія</option>
-                    <option value="Asia/Shanghai">Шанхай, Китай</option>
-                    <option value="Australia/Sydney">Сідней, Австралія</option>
-                </select>
-
-                <div class="clock" id="clock" aria-label="Поточний час">
-                    00:00:00
-                </div>
-                <p class="date" id="date">Дата завантажується</p>
-            </div>
-        </section>
-
-        <section class="content-section" aria-labelledby="about-title">
-            <h2 id="about-title">Про проєкт</h2>
-            <p>
-                World Clock - вебзастосунок для перегляду часу
-                в різних часових поясах.
-            </p>
-
-            <h3>Основні можливості</h3>
-            <ul>
-                <li>Перегляд поточного часу та дати.</li>
-                <li>Вибір міста зі списку.</li>
-                <li>Автоматичне оновлення часу щосекунди.</li>
-                <li>Підтримка міст у різних країнах світу.</li>
-            </ul>
-        </section>
-
-        <section class="content-section" aria-labelledby="world-image-title">
-            <h2 id="world-image-title">Час у різних куточках світу</h2>
-            <figure class="project-figure">
-                <img
-                    src="images/world-timezones.png"
-                    alt="Ілюстрація Землі з годинниками, що показують час у різних часових поясах"
-                    width="600"
-                    loading="lazy"
-                >
-                <figcaption>
-                    Світові часові пояси допомагають порівнювати місцевий час у різних містах.
-                </figcaption>
-            </figure>
-        </section>
-    </main>
-
-    <aside
-        class="site-sidebar"
-        id="mobile-sidebar"
-        aria-label="Мобільна навігація"
-    >
-        <div class="sidebar-header">
-            <h2>Меню</h2>
+            <nav aria-label="Головна навігація">
+                <ul class="site-nav">
+                    <li><a href="index.html" aria-current="page">Головна</a></li>
+                    <li><a href="cities.html">Міста</a></li>
+                    <li><a href="contact.html">Зворотний зв'язок</a></li>
+                </ul>
+            </nav>
 
             <button
-                class="sidebar-close"
+                class="theme-toggle"
                 type="button"
-                aria-label="Закрити меню"
+                aria-label="Увімкнути темну тему"
+                aria-pressed="false"
             >
-                &times;
+                <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+                <span class="theme-toggle__text">Темна тема</span>
             </button>
-        </div>
 
-        <nav aria-label="Мобільна навігація">
-            <ul class="site-nav">
-                <li>
-                    <a href="index.html">Головна</a>
-                </li>
-                <li>
-                    <a href="cities.html">Міста</a>
-                </li>
-                <li>
-                    <a href="contact.html">Зворотний зв'язок</a>
-                </li>
-            </ul>
-        </nav>
-    </aside>
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Відкрити меню"
+                aria-controls="mobile-sidebar"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
 
-    <button
-        class="sidebar-backdrop"
-        type="button"
-        aria-label="Закрити меню"
-        tabindex="-1"
-    ></button>
+        <main>
+            <section class="clock-page" aria-labelledby="page-title">
+                <div class="clock-card">
+                    <p class="eyebrow">WORLD CLOCK</p>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 World Clock</p>
-    </footer>
+                    <h1 id="page-title">Час у світі</h1>
 
-</body>
+                    <p>Переглядайте поточний час у різних містах світу.</p>
+
+                    <label class="city-label" for="city-select"> Оберіть місто </label>
+
+                    <select id="city-select" name="city">
+                        <option value="Europe/Kyiv">Київ, Україна</option>
+                        <option value="Europe/London">Лондон, Велика Британія</option>
+                        <option value="Europe/Paris">Париж, Франція</option>
+                        <option value="Europe/Vienna">Відень, Австрія</option>
+                        <option value="America/New_York">Нью-Йорк, США</option>
+                        <option value="America/Los_Angeles">Лос-Анджелес, США</option>
+                        <option value="Asia/Tokyo">Токіо, Японія</option>
+                        <option value="Asia/Shanghai">Шанхай, Китай</option>
+                        <option value="Australia/Sydney">Сідней, Австралія</option>
+                    </select>
+
+                    <div class="clock" id="clock" aria-label="Поточний час">00:00:00</div>
+
+                    <p class="date" id="date">Дата завантажується</p>
+                </div>
+            </section>
+
+            <section class="content-section" aria-labelledby="about-title">
+                <h2 id="about-title">Про проєкт</h2>
+
+                <p>World Clock - вебзастосунок для перегляду часу в різних часових поясах.</p>
+
+                <h3>Основні можливості</h3>
+
+                <ul>
+                    <li>Перегляд поточного часу та дати.</li>
+                    <li>Вибір міста зі списку.</li>
+                    <li>Автоматичне оновлення часу щосекунди.</li>
+                    <li>Підтримка міст у різних країнах світу.</li>
+                </ul>
+            </section>
+
+            <section class="content-section" aria-labelledby="world-image-title">
+                <h2 id="world-image-title">Час у різних куточках світу</h2>
+
+                <figure class="project-figure">
+                    <img
+                        src="./images/world-timezones.png"
+                        alt="Ілюстрація Землі з годинниками, що показують час у різних часових поясах"
+                        width="600"
+                        loading="lazy"
+                    />
+
+                    <figcaption>
+                        Світові часові пояси допомагають порівнювати місцевий час у різних містах.
+                    </figcaption>
+                </figure>
+            </section>
+        </main>
+
+        <aside class="site-sidebar" id="mobile-sidebar" aria-label="Мобільна навігація">
+            <div class="sidebar-header">
+                <h2>Меню</h2>
+
+                <button class="sidebar-close" type="button" aria-label="Закрити меню">
+                    &times;
+                </button>
+            </div>
+
+            <nav aria-label="Мобільна навігація">
+                <ul class="site-nav">
+                    <li><a href="index.html" aria-current="page">Головна</a></li>
+                    <li><a href="cities.html">Міста</a></li>
+                    <li><a href="contact.html">Зворотний зв'язок</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <button
+            class="sidebar-backdrop"
+            type="button"
+            aria-label="Закрити меню"
+            tabindex="-1"
+        ></button>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 World Clock</p>
+        </footer>
+    </body>
 </html>

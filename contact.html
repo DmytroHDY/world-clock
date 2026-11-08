@@ -1,203 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Форма зворотного зв'язку World Clock.">
-    <meta name="color-scheme" content="light dark">
-    
-    <title>World Clock - Зворотний зв'язок</title>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Форма зворотного зв'язку World Clock." />
+        <meta name="color-scheme" content="light dark" />
 
-    <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/style.css">
+        <title>World Clock — Зворотний зв'язок</title>
 
-    <script src="js/sidebar.js" defer></script>
-    <script src="js/theme.js" defer></script>
-</head>
-<body class="contact-page">
-    <header class="site-header">
-        <a class="site-logo" href="index.html">World Clock</a>
+        <link rel="stylesheet" href="./css/tokens.css" />
+        <link rel="stylesheet" href="./css/style.css" />
 
-        <nav aria-label="Головна навігація">
-            <ul class="site-nav">
-                <li><a href="index.html">Головна</a></li>
-                <li><a href="cities.html">Міста</a></li>
-                <li><a href="contact.html" aria-current="page">Зворотний зв'язок</a></li>
-            </ul>
-        </nav>
+        <script type="module" src="./src/sidebar.ts"></script>
+        <script type="module" src="./src/theme.ts"></script>
+    </head>
+    <body class="contact-page">
+        <header class="site-header">
+            <a class="site-logo" href="index.html">World Clock</a>
 
-        <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Увімкнути темну тему"
-            aria-pressed="false"
-        >
-            <span class="theme-toggle__icon" aria-hidden="true">☾</span>
-            <span class="theme-toggle__text">Темна тема</span>
-        </button>
-
-        <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Відкрити меню"
-            aria-controls="mobile-sidebar"
-            aria-expanded="false"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </header>
-
-    <main class="content-main">
-        <h1>Зворотний зв'язок</h1>
-        <p>
-            Маєте пропозицію щодо World Clock або хочете запропонувати
-            нове місто? Заповніть форму нижче.
-        </p>
-
-        <form class="feedback-form" action="#" method="get">
-            <fieldset>
-                <legend>Контактна інформація</legend>
-
-                <div class="form-field">
-                    <label for="full-name">Ім'я *</label>
-                    <input
-                        type="text"
-                        id="full-name"
-                        name="full-name"
-                        autocomplete="name"
-                        minlength="2"
-                        maxlength="60"
-                        required
-                    >
-                </div>
-
-                <div class="form-field">
-                    <label for="email">Електронна пошта *</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        autocomplete="email"
-                        required
-                    >
-                </div>
-
-                <div class="form-field">
-                    <label for="phone">Номер телефону</label>
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        autocomplete="tel"
-                    >
-                </div>
-            </fieldset>
-
-            <fieldset>
-                <legend>Повідомлення</legend>
-
-                <div class="form-field">
-                    <label for="topic">Тема звернення *</label>
-                    <select id="topic" name="topic" required>
-                        <option value="">Оберіть тему</option>
-                        <option value="suggestion">Пропозиція</option>
-                        <option value="new-city">Нове місто</option>
-                        <option value="bug">Повідомлення про помилку</option>
-                        <option value="other">Інше</option>
-                    </select>
-                </div>
-
-                <div class="form-field">
-                    <label for="city">Назва міста (необов'язково)</label>
-                    <input
-                        type="text"
-                        id="city"
-                        name="city"
-                        maxlength="100"
-                        placeholder="Наприклад, Прага"
-                    >
-                </div>
-
-                <div class="form-field">
-                    <label for="priority">Пріоритет звернення</label>
-                    <select id="priority" name="priority">
-                        <option value="normal">Звичайний</option>
-                        <option value="high">Високий</option>
-                    </select>
-                </div>
-
-                <div class="form-field">
-                    <label for="message">Текст повідомлення *</label>
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="6"
-                        minlength="10"
-                        maxlength="1000"
-                        required
-                        aria-describedby="message-hint"
-                        placeholder="Опишіть вашу пропозицію..."
-                    ></textarea>
-                    <small id="message-hint">
-                        Введіть від 10 до 1000 символів.
-                    </small>
-                </div>
-            </fieldset>
-
-            <div class="form-field form-consent">
-                <input
-                    type="checkbox"
-                    id="confirmation"
-                    name="confirmation"
-                    required
-                >
-                <label for="confirmation">
-                    Підтверджую, що надана інформація є коректною. *
-                </label>
-            </div>
-
-            <button type="submit">Надіслати повідомлення</button>
-            <p class="form-note">* Обов'язкові поля.</p>
-        </form>
-    </main>
-
-    <aside
-        class="site-sidebar"
-        id="mobile-sidebar"
-        aria-label="Мобільна навігація"
-    >
-        <div class="sidebar-header">
-            <h2>Меню</h2>
+            <nav aria-label="Головна навігація">
+                <ul class="site-nav">
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="cities.html">Міста</a></li>
+                    <li><a href="contact.html" aria-current="page">Зворотний зв'язок</a></li>
+                </ul>
+            </nav>
 
             <button
-                class="sidebar-close"
+                class="theme-toggle"
                 type="button"
-                aria-label="Закрити меню"
+                aria-label="Увімкнути темну тему"
+                aria-pressed="false"
             >
-                &times;
+                <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+                <span class="theme-toggle__text">Темна тема</span>
             </button>
-        </div>
 
-        <nav aria-label="Мобільна навігація">
-            <ul class="site-nav">
-                <li><a href="index.html">Головна</a></li>
-                <li><a href="cities.html">Міста</a></li>
-                <li><a href="contact.html" aria-current="page">Зворотний зв'язок</a></li>
-            </ul>
-        </nav>
-    </aside>
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Відкрити меню"
+                aria-controls="mobile-sidebar"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
 
-    <button
-        class="sidebar-backdrop"
-        type="button"
-        aria-label="Закрити меню"
-        tabindex="-1"
-    ></button>
+        <main class="content-main">
+            <h1>Зворотний зв'язок</h1>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 World Clock</p>
-    </footer>
-</body>
+            <p>
+                Маєте пропозицію щодо World Clock або хочете запропонувати нове місто? Заповніть
+                форму нижче.
+            </p>
+
+            <form class="feedback-form" action="#" method="get">
+                <fieldset>
+                    <legend>Контактна інформація</legend>
+
+                    <div class="form-field">
+                        <label for="full-name">Ім'я *</label>
+
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="full-name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="60"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Електронна пошта *</label>
+
+                        <input type="email" id="email" name="email" autocomplete="email" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Номер телефону</label>
+
+                        <input type="tel" id="phone" name="phone" autocomplete="tel" />
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Повідомлення</legend>
+
+                    <div class="form-field">
+                        <label for="topic">Тема звернення *</label>
+
+                        <select id="topic" name="topic" required>
+                            <option value="">Оберіть тему</option>
+                            <option value="suggestion">Пропозиція</option>
+                            <option value="new-city">Нове місто</option>
+                            <option value="bug">Повідомлення про помилку</option>
+                            <option value="other">Інше</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="city">Назва міста (необов'язково)</label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            maxlength="100"
+                            placeholder="Наприклад, Прага"
+                        />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="priority">Пріоритет звернення</label>
+
+                        <select id="priority" name="priority">
+                            <option value="normal">Звичайний</option>
+                            <option value="high">Високий</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="message">Текст повідомлення *</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            minlength="10"
+                            maxlength="1000"
+                            required
+                            aria-describedby="message-hint"
+                            placeholder="Опишіть вашу пропозицію..."
+                        ></textarea>
+
+                        <small id="message-hint"> Введіть від 10 до 1000 символів. </small>
+                    </div>
+                </fieldset>
+
+                <div class="form-field form-consent">
+                    <input type="checkbox" id="confirmation" name="confirmation" required />
+
+                    <label for="confirmation">
+                        Підтверджую, що надана інформація є коректною. *
+                    </label>
+                </div>
+
+                <button type="submit">Надіслати повідомлення</button>
+
+                <p class="form-note">* Обов'язкові поля.</p>
+            </form>
+        </main>
+
+        <aside class="site-sidebar" id="mobile-sidebar" aria-label="Мобільна навігація">
+            <div class="sidebar-header">
+                <h2>Меню</h2>
+
+                <button class="sidebar-close" type="button" aria-label="Закрити меню">
+                    &times;
+                </button>
+            </div>
+
+            <nav aria-label="Мобільна навігація">
+                <ul class="site-nav">
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="cities.html">Міста</a></li>
+                    <li><a href="contact.html" aria-current="page">Зворотний зв'язок</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <button
+            class="sidebar-backdrop"
+            type="button"
+            aria-label="Закрити меню"
+            tabindex="-1"
+        ></button>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 World Clock</p>
+        </footer>
+    </body>
 </html>
