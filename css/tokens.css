@@ -38,7 +38,7 @@
     --color-overlay: rgba(36, 35, 31, 0.45);
     --color-transparent: transparent;
 
-    --shadow-card: 0 20px 60px rgba(35, 31, 24, 0.10);
+    --shadow-card: 0 20px 60px rgba(35, 31, 24, 0.1);
     --shadow-sidebar: -8px 0 30px rgba(35, 31, 24, 0.12);
     --shadow-small: 0 4px 12px rgba(35, 31, 24, 0.08);
 
@@ -89,12 +89,13 @@
 
         --color-neutral-100: #2a2e35;
         --color-neutral-200: #343943;
+        --color-neutral-300: #626873;
 
         --color-accent: #8eb0d7;
 
-        --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.30);
+        --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.3);
         --shadow-sidebar: -8px 0 30px rgba(0, 0, 0, 0.35);
-        --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.20);
+        --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 }
 
@@ -102,25 +103,29 @@ body[data-theme="light"] {
     color-scheme: light;
 
     --color-page-bg: #f3f0e9;
-    --color-surface: #fffdf8;
+    --color-surface: var(--color-neutral-50);
 
-    --color-text: #24231f;
-    --color-text-muted: #625e55;
+    --color-text: var(--color-neutral-900);
+    --color-text-muted: var(--color-neutral-700);
     --color-text-subtle: #777168;
 
-    --color-border: #d5cfc3;
-    --color-border-strong: #b8b1a5;
+    --color-border: var(--color-neutral-400);
+    --color-border-strong: var(--color-neutral-500);
 
-    --color-button-bg: #315b91;
-    --color-button-hover: #24466f;
-    --color-button-text: #ffffff;
+    --color-button-bg: var(--color-primary-500);
+    --color-button-hover: var(--color-primary-600);
+    --color-button-text: var(--color-neutral-0);
 
-    --color-focus: #1769aa;
+    --color-focus: var(--color-accent);
     --color-overlay: rgba(36, 35, 31, 0.45);
+
+    --color-neutral-100: #f7f4ed;
+    --color-neutral-200: #eee9df;
+    --color-neutral-300: #e2ddd2;
 
     --color-accent: #1769aa;
 
-    --shadow-card: 0 20px 60px rgba(35, 31, 24, 0.10);
+    --shadow-card: 0 20px 60px rgba(35, 31, 24, 0.1);
     --shadow-sidebar: -8px 0 30px rgba(35, 31, 24, 0.12);
     --shadow-small: 0 4px 12px rgba(35, 31, 24, 0.08);
 }
@@ -147,10 +152,11 @@ body[data-theme="dark"] {
 
     --color-neutral-100: #2a2e35;
     --color-neutral-200: #343943;
+    --color-neutral-300: #626873;
 
     --color-accent: #8eb0d7;
 
-    --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.30);
+    --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.3);
     --shadow-sidebar: -8px 0 30px rgba(0, 0, 0, 0.35);
-    --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.20);
+    --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
