@@ -19,9 +19,12 @@ export const categoryNames: CategoryDirectory = {
 };
 
 export type RegionFilter = CityCategory | "all";
+
 export type Theme = "light" | "dark";
 
 export type LoadingState<T> =
     | { status: "loading" }
     | { status: "success"; data: T }
     | { status: "error"; message: string };
+
+export type CityFormData = Omit<City, "id">;
