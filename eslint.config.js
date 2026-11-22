@@ -2,19 +2,32 @@ import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
+import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
-    { ignores: ["dist/**", "node_modules/**"] },
+    {
+        ignores: ["dist/**", "node_modules/**"],
+    },
     js.configs.recommended,
     ...tseslint.configs.recommended,
     {
-        files: ["src/**/*.ts"],
-        languageOptions: { globals: globals.browser },
-        rules: { "@typescript-eslint/no-explicit-any": "error" },
+        files: ["src/**/*.{ts,tsx}"],
+        languageOptions: {
+            globals: globals.browser,
+        },
+        plugins: {
+            "react-hooks": reactHooks,
+        },
+        rules: {
+            ...reactHooks.configs.recommended.rules,
+            "@typescript-eslint/no-explicit-any": "error",
+        },
     },
     {
         files: ["vite.config.ts", "eslint.config.js"],
-        languageOptions: { globals: globals.node },
+        languageOptions: {
+            globals: globals.node,
+        },
     },
     prettier,
 );

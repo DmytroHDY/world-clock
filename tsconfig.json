@@ -5,6 +5,7 @@
         "lib": ["ES2022", "DOM", "DOM.Iterable"],
         "module": "ESNext",
         "moduleResolution": "Bundler",
+        "jsx": "react-jsx",
         "types": ["vite/client", "node"],
         "strict": true,
         "noUnusedLocals": true,
@@ -18,5 +19,5 @@
         "noEmit": true,
         "skipLibCheck": true
     },
-    "include": ["src/**/*.ts", "vite.config.ts"]
+    "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"]
 }
