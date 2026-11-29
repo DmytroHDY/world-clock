@@ -3,24 +3,15 @@ import { isCityList } from "../utils/validation";
 
 const configuredUrl: unknown = import.meta.env.VITE_API_URL;
 
-const API_URL =
-    typeof configuredUrl === "string"
-        ? configuredUrl.trim().replace(/\/+$/, "")
-        : "";
+const API_URL = typeof configuredUrl === "string" ? configuredUrl.trim().replace(/\/+$/, "") : "";
 
 interface CitiesPageResponse {
     data: City[];
     totalPages: number;
 }
 
-function isRecord(
-    value: unknown,
-): value is Record<string, unknown> {
-    return (
-        typeof value === "object" &&
-        value !== null &&
-        !Array.isArray(value)
-    );
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function getApiUrl(path: string): string {
@@ -31,10 +22,7 @@ function getApiUrl(path: string): string {
     return `${API_URL}${path}`;
 }
 
-async function request(
-    path: string,
-    options?: RequestInit,
-): Promise<unknown> {
+async function request(path: string, options?: RequestInit): Promise<unknown> {
     const response = await fetch(getApiUrl(path), options);
 
     let result: unknown;
@@ -42,9 +30,7 @@ async function request(
     try {
         result = await response.json();
     } catch {
-        throw new Error(
-            `Некоректна відповідь сервера: ${response.status}`,
-        );
+        throw new Error(`Некоректна відповідь сервера: ${response.status}`);
     }
 
     if (!response.ok) {
@@ -62,24 +48,14 @@ async function request(
     return result;
 }
 
-function parseCitiesPage(
-    result: unknown,
-): CitiesPageResponse {
-    if (
-        !isRecord(result) ||
-        !isCityList(result.data) ||
-        !isRecord(result.pagination)
-    ) {
+function parseCitiesPage(result: unknown): CitiesPageResponse {
+    if (!isRecord(result) || !isCityList(result.data) || !isRecord(result.pagination)) {
         throw new Error("Некоректний формат списку міст.");
     }
 
     const totalPages = result.pagination.totalPages;
 
-    if (
-        typeof totalPages !== "number" ||
-        !Number.isSafeInteger(totalPages) ||
-        totalPages < 0
-    ) {
+    if (typeof totalPages !== "number" || !Number.isSafeInteger(totalPages) || totalPages < 0) {
         throw new Error("Некоректні дані пагінації.");
     }
 
@@ -89,19 +65,14 @@ function parseCitiesPage(
     };
 }
 
-export async function fetchCities(
-    signal: AbortSignal,
-): Promise<City[]> {
+export async function fetchCities(signal: AbortSignal): Promise<City[]> {
     const cities: City[] = [];
 
     let page = 1;
     let totalPages = 1;
 
     do {
-        const result = await request(
-            `/cities?page=${page}`,
-            { signal },
-        );
+        const result = await request(`/cities?page=${page}`, { signal });
 
         const parsed = parseCitiesPage(result);
 
@@ -119,9 +90,7 @@ export async function fetchCities(
     return cities;
 }
 
-export async function createCity(
-    input: CityFormData,
-): Promise<City> {
+export async function createCity(input: CityFormData): Promise<City> {
     const result = await request("/cities", {
         method: "POST",
         headers: {

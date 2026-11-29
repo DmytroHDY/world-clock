@@ -51,9 +51,7 @@ export default function CitiesPage({ state, onAddCity }: CitiesPageProps) {
         return matchesSearch && matchesRegion;
     });
 
-    async function handleAddCity(
-        city: CityFormData,
-    ): Promise<void> {
+    async function handleAddCity(city: CityFormData): Promise<void> {
         await onAddCity(city);
 
         setSearch("");
@@ -118,9 +116,8 @@ export default function CitiesPage({ state, onAddCity }: CitiesPageProps) {
                     <h2 id="add-city-title">Додати нове місто</h2>
 
                     <p>
-                        Заповніть форму, щоб додати місто до каталогу
-                        World Clock. Нові записи зберігаються на сервері
-                        до його перезапуску.
+                        Заповніть форму, щоб додати місто до каталогу World Clock. Нові записи
+                        зберігаються на сервері до його перезапуску.
                     </p>
 
                     <CityForm onAdd={handleAddCity} />

@@ -30,10 +30,7 @@ export default function CityForm({ onAdd }: CityFormProps) {
 
     const [serverError, setServerError] = useState("");
 
-    function updateField<K extends keyof CityFormData>(
-        field: K,
-        value: CityFormData[K],
-    ): void {
+    function updateField<K extends keyof CityFormData>(field: K, value: CityFormData[K]): void {
         setForm((previous) => ({
             ...previous,
             [field]: value,
@@ -43,9 +40,7 @@ export default function CityForm({ onAdd }: CityFormProps) {
         setServerError("");
     }
 
-    async function handleSubmit(
-        event: FormEvent<HTMLFormElement>,
-    ): Promise<void> {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
         event.preventDefault();
 
         if (isSubmitting) {
@@ -63,23 +58,19 @@ export default function CityForm({ onAdd }: CityFormProps) {
         const nextErrors: FormErrors = {};
 
         if (normalizedForm.name.length < 2) {
-            nextErrors.name =
-                "Введіть щонайменше 2 символи.";
+            nextErrors.name = "Введіть щонайменше 2 символи.";
         }
 
         if (normalizedForm.country.length < 2) {
-            nextErrors.country =
-                "Введіть назву країни.";
+            nextErrors.country = "Введіть назву країни.";
         }
 
         if (!isValidTimezone(normalizedForm.timezone)) {
-            nextErrors.timezone =
-                "Введіть коректний часовий пояс, наприклад Europe/Prague.";
+            nextErrors.timezone = "Введіть коректний часовий пояс, наприклад Europe/Prague.";
         }
 
         if (normalizedForm.description.length < 10) {
-            nextErrors.description =
-                "Опис має містити щонайменше 10 символів.";
+            nextErrors.description = "Опис має містити щонайменше 10 символів.";
         }
 
         setErrors(nextErrors);
@@ -97,15 +88,9 @@ export default function CityForm({ onAdd }: CityFormProps) {
 
             setForm(initialForm);
 
-            setMessage(
-                "Місто успішно додано до каталогу!",
-            );
+            setMessage("Місто успішно додано до каталогу!");
         } catch (error: unknown) {
-            setServerError(
-                error instanceof Error
-                    ? error.message
-                    : "Не вдалося додати місто.",
-            );
+            setServerError(error instanceof Error ? error.message : "Не вдалося додати місто.");
         } finally {
             setIsSubmitting(false);
         }
@@ -221,9 +206,7 @@ export default function CityForm({ onAdd }: CityFormProps) {
             </div>
 
             <button type="submit" disabled={isSubmitting}>
-                {isSubmitting
-                    ? "Додавання міста..."
-                    : "Додати місто"}
+                {isSubmitting ? "Додавання міста..." : "Додати місто"}
             </button>
 
             {serverError && (

@@ -1,15 +1,8 @@
 import { useEffect, useState } from "react";
 
-import type {
-    City,
-    CityFormData,
-    LoadingState,
-} from "../types/city";
+import type { City, CityFormData, LoadingState } from "../types/city";
 
-import {
-    fetchCities,
-    createCity,
-} from "../api/cities.api";
+import { fetchCities, createCity } from "../api/cities.api";
 
 export function useCities() {
     const [state, setState] = useState<LoadingState<City[]>>({
@@ -21,9 +14,7 @@ export function useCities() {
 
         async function loadCities(): Promise<void> {
             try {
-                const cities = await fetchCities(
-                    controller.signal,
-                );
+                const cities = await fetchCities(controller.signal);
 
                 if (!controller.signal.aborted) {
                     setState({
@@ -41,9 +32,7 @@ export function useCities() {
                 setState({
                     status: "error",
                     message:
-                        error instanceof Error
-                            ? error.message
-                            : "Не вдалося завантажити міста.",
+                        error instanceof Error ? error.message : "Не вдалося завантажити міста.",
                 });
             }
         }
@@ -55,9 +44,7 @@ export function useCities() {
         };
     }, []);
 
-    async function addCity(
-        formData: CityFormData,
-    ): Promise<void> {
+    async function addCity(formData: CityFormData): Promise<void> {
         const newCity = await createCity(formData);
 
         setState((previousState) => {
