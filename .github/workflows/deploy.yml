@@ -25,11 +25,23 @@ jobs:
               with:
                   node-version: 22
 
-            - run: npm ci
+            - name: Install frontend dependencies
+              run: npm ci
 
-            - run: npm run check
+            - name: Install backend dependencies
+              run: npm ci --prefix server
 
-            - run: npm run build
+            - name: Check project code
+              run: npm run check
+
+            - name: Check backend types
+              run: npm run server:typecheck
+
+            - name: Build backend
+              run: npm run server:build
+
+            - name: Build frontend
+              run: npm run build
 
             - uses: actions/configure-pages@v5
 
