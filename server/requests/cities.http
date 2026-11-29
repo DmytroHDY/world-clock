@@ -1,0 +1,126 @@
+@baseUrl = http://localhost:3000/api/v1
+@cityId = REPLACE_WITH_CREATED_ID
+
+### 1. Health check - 200
+GET http://localhost:3000/health
+
+### 2. Get all cities - 200
+GET {{baseUrl}}/cities
+
+### 3. Pagination - 200
+GET {{baseUrl}}/cities?page=2&limit=3
+
+### 4. Filter by category - 200
+GET {{baseUrl}}/cities?category=europe
+
+### 5. Search cities - 200
+GET {{baseUrl}}/cities?search=Kyiv
+
+### 6. Sort cities - 200
+GET {{baseUrl}}/cities?sort=name&order=desc
+
+### 7. Get city by ID - 200
+GET {{baseUrl}}/cities/kyiv
+
+### 8. Create city - 201
+POST {{baseUrl}}/cities
+Content-Type: application/json
+
+{
+    "name": "Прага",
+    "country": "Чехія",
+    "timezone": "Europe/Prague",
+    "category": "europe",
+    "description": "Столиця Чехії та її найбільше місто."
+}
+
+### 9. Get created city - 200
+GET {{baseUrl}}/cities/{{cityId}}
+
+### 10. Update city - 200
+PUT {{baseUrl}}/cities/{{cityId}}
+Content-Type: application/json
+
+{
+    "name": "Прага",
+    "country": "Чехія",
+    "timezone": "Europe/Prague",
+    "category": "europe",
+    "description": "Історичне місто та столиця Чехії."
+}
+
+### 11. Delete city - 204
+DELETE {{baseUrl}}/cities/{{cityId}}
+
+### 12. Get deleted city - 404
+GET {{baseUrl}}/cities/{{cityId}}
+
+### 13. Get non-existing city - 404
+GET {{baseUrl}}/cities/non-existing-city
+
+### 14. Invalid creation data - 422
+POST {{baseUrl}}/cities
+Content-Type: application/json
+
+{
+    "name": "",
+    "country": "",
+    "timezone": "Invalid/Timezone",
+    "category": "unknown",
+    "description": "Short"
+}
+
+### 15. Missing required fields - 422
+POST {{baseUrl}}/cities
+Content-Type: application/json
+
+{
+    "name": "Берлін"
+}
+
+### 16. Invalid update data - 422
+PUT {{baseUrl}}/cities/kyiv
+Content-Type: application/json
+
+{
+    "name": "",
+    "country": "Україна",
+    "timezone": "Invalid/Timezone",
+    "category": "europe",
+    "description": "Столиця України."
+}
+
+### 17. Update non-existing city - 404
+PUT {{baseUrl}}/cities/non-existing-city
+Content-Type: application/json
+
+{
+    "name": "Прага",
+    "country": "Чехія",
+    "timezone": "Europe/Prague",
+    "category": "europe",
+    "description": "Столиця Чехії та її найбільше місто."
+}
+
+### 18. Invalid pagination - 400
+GET {{baseUrl}}/cities?page=0&limit=-5
+
+### 19. Invalid category - 400
+GET {{baseUrl}}/cities?category=unknown
+
+### 20. Invalid sort - 400
+GET {{baseUrl}}/cities?sort=unknown
+
+### 21. Invalid JSON - 400
+POST {{baseUrl}}/cities
+Content-Type: application/json
+
+{
+    "name":
+}
+
+### 22. Delete non-existing city - 404
+DELETE {{baseUrl}}/cities/non-existing-city
+
+### 23. Unknown route - 404
+GET {{baseUrl}}/unknown
