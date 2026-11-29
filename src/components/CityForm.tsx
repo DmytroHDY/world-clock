@@ -6,7 +6,7 @@ import { categoryNames, type CityFormData } from "../types/city";
 import { isCityCategory, isValidTimezone } from "../utils/validation";
 
 interface CityFormProps {
-    onAdd: (city: CityFormData) => void;
+    onAdd: (city: CityFormData) => Promise<void>;
 }
 
 type FormErrors = Partial<Record<keyof CityFormData, string>>;
@@ -26,17 +26,31 @@ export default function CityForm({ onAdd }: CityFormProps) {
 
     const [message, setMessage] = useState("");
 
-    function updateField<K extends keyof CityFormData>(field: K, value: CityFormData[K]): void {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const [serverError, setServerError] = useState("");
+
+    function updateField<K extends keyof CityFormData>(
+        field: K,
+        value: CityFormData[K],
+    ): void {
         setForm((previous) => ({
             ...previous,
             [field]: value,
         }));
 
         setMessage("");
+        setServerError("");
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>): void {
+    async function handleSubmit(
+        event: FormEvent<HTMLFormElement>,
+    ): Promise<void> {
         event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
 
         const normalizedForm: CityFormData = {
             ...form,
@@ -49,33 +63,52 @@ export default function CityForm({ onAdd }: CityFormProps) {
         const nextErrors: FormErrors = {};
 
         if (normalizedForm.name.length < 2) {
-            nextErrors.name = "Введіть щонайменше 2 символи.";
+            nextErrors.name =
+                "Введіть щонайменше 2 символи.";
         }
 
         if (normalizedForm.country.length < 2) {
-            nextErrors.country = "Введіть назву країни.";
+            nextErrors.country =
+                "Введіть назву країни.";
         }
 
         if (!isValidTimezone(normalizedForm.timezone)) {
-            nextErrors.timezone = "Введіть коректний часовий пояс, наприклад Europe/Prague.";
+            nextErrors.timezone =
+                "Введіть коректний часовий пояс, наприклад Europe/Prague.";
         }
 
         if (normalizedForm.description.length < 10) {
-            nextErrors.description = "Опис має містити щонайменше 10 символів.";
+            nextErrors.description =
+                "Опис має містити щонайменше 10 символів.";
         }
 
         setErrors(nextErrors);
         setMessage("");
+        setServerError("");
 
         if (Object.keys(nextErrors).length > 0) {
             return;
         }
 
-        onAdd(normalizedForm);
+        setIsSubmitting(true);
 
-        setForm(initialForm);
+        try {
+            await onAdd(normalizedForm);
 
-        setMessage("Місто успішно додано до каталогу!");
+            setForm(initialForm);
+
+            setMessage(
+                "Місто успішно додано до каталогу!",
+            );
+        } catch (error: unknown) {
+            setServerError(
+                error instanceof Error
+                    ? error.message
+                    : "Не вдалося додати місто.",
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -187,7 +220,17 @@ export default function CityForm({ onAdd }: CityFormProps) {
                 )}
             </div>
 
-            <button type="submit">Додати місто</button>
+            <button type="submit" disabled={isSubmitting}>
+                {isSubmitting
+                    ? "Додавання міста..."
+                    : "Додати місто"}
+            </button>
+
+            {serverError && (
+                <p className="error-message" role="alert">
+                    {serverError}
+                </p>
+            )}
 
             {message && (
                 <p className="success-message" role="status">
