@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
 
-import type { City, CityFormData, LoadingState } from "../types/city";
-import { isCityList } from "../utils/validation";
+import type {
+    City,
+    CityFormData,
+    LoadingState,
+} from "../types/city";
+
+import {
+    fetchCities,
+    createCity,
+} from "../api/cities.api";
 
 export function useCities() {
     const [state, setState] = useState<LoadingState<City[]>>({
@@ -13,24 +21,14 @@ export function useCities() {
 
         async function loadCities(): Promise<void> {
             try {
-                const response = await fetch(`${import.meta.env.BASE_URL}data/cities.json`, {
-                    signal: controller.signal,
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error: ${response.status}`);
-                }
-
-                const data: unknown = await response.json();
-
-                if (!isCityList(data)) {
-                    throw new Error("Invalid cities data format.");
-                }
+                const cities = await fetchCities(
+                    controller.signal,
+                );
 
                 if (!controller.signal.aborted) {
                     setState({
                         status: "success",
-                        data,
+                        data: cities,
                     });
                 }
             } catch (error: unknown) {
@@ -43,7 +41,9 @@ export function useCities() {
                 setState({
                     status: "error",
                     message:
-                        "Не вдалося завантажити міста. Перевірте файл JSON і перезавантажте сторінку.",
+                        error instanceof Error
+                            ? error.message
+                            : "Не вдалося завантажити міста.",
                 });
             }
         }
@@ -55,11 +55,10 @@ export function useCities() {
         };
     }, []);
 
-    function addCity(formData: CityFormData): void {
-        const newCity: City = {
-            ...formData,
-            id: `city-${crypto.randomUUID()}`,
-        };
+    async function addCity(
+        formData: CityFormData,
+    ): Promise<void> {
+        const newCity = await createCity(formData);
 
         setState((previousState) => {
             if (previousState.status !== "success") {
