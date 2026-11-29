@@ -6,7 +6,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
     {
-        ignores: ["dist/**", "node_modules/**"],
+        ignores: ["**/dist/**", "**/node_modules/**"],
     },
     js.configs.recommended,
     ...tseslint.configs.recommended,
@@ -24,9 +24,12 @@ export default tseslint.config(
         },
     },
     {
-        files: ["vite.config.ts", "eslint.config.js"],
+        files: ["server/src/**/*.ts", "vite.config.ts", "eslint.config.js"],
         languageOptions: {
             globals: globals.node,
+        },
+        rules: {
+            "@typescript-eslint/no-explicit-any": "error",
         },
     },
     prettier,
