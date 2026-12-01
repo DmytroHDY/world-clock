@@ -117,7 +117,8 @@ export default function CitiesPage({ state, onAddCity }: CitiesPageProps) {
 
                     <p>
                         Заповніть форму, щоб додати місто до каталогу World Clock. Нові записи
-                        зберігаються на сервері до його перезапуску.
+                        зберігаються в базі даних PostgreSQL та залишаються доступними після
+                        перезапуску сервера.
                     </p>
 
                     <CityForm onAdd={handleAddCity} />
