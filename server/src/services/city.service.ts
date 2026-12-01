@@ -2,40 +2,20 @@ import { randomUUID } from "node:crypto";
 
 import { cityRepository } from "../repositories/city.repository.js";
 
-import type { City, CityInput, CityListQuery, PaginatedResponse } from "../types/city.js";
+import type { City, CityInput, CityListQuery } from "../types/city.js";
 
 import { HttpError } from "../utils/HttpError.js";
 
+function notFound(): HttpError {
+    return new HttpError(404, "NOT_FOUND", "Місто не знайдено.");
+}
+
 class CityService {
-    findAll(query: CityListQuery): PaginatedResponse<City> {
-        const search = query.search.toLocaleLowerCase("uk-UA");
-
-        const filteredCities = cityRepository.findAll().filter((city) => {
-            const searchableText = [city.name, city.country, city.timezone, city.description]
-                .join(" ")
-                .toLocaleLowerCase("uk-UA");
-
-            const matchesSearch = searchableText.includes(search);
-
-            const matchesCategory = query.category === "all" || city.category === query.category;
-
-            return matchesSearch && matchesCategory;
-        });
-
-        filteredCities.sort((first, second) => {
-            const result = first[query.sort].localeCompare(second[query.sort], "uk-UA");
-
-            return query.order === "asc" ? result : -result;
-        });
-
-        const total = filteredCities.length;
-
-        const start = (query.page - 1) * query.limit;
-
-        const end = start + query.limit;
+    async findAll(query: CityListQuery) {
+        const { data, total } = await cityRepository.findAll(query);
 
         return {
-            data: filteredCities.slice(start, end),
+            data,
             pagination: {
                 page: query.page,
                 limit: query.limit,
@@ -45,40 +25,44 @@ class CityService {
         };
     }
 
-    findById(id: string): City {
-        const city = cityRepository.findById(id);
+    async findById(id: string): Promise<City> {
+        const city = await cityRepository.findById(id);
 
         if (!city) {
-            throw new HttpError(404, "CITY_NOT_FOUND", "City not found.");
+            throw notFound();
         }
 
         return city;
     }
 
-    create(input: CityInput): City {
+    async create(input: CityInput): Promise<City> {
         const city: City = {
+            ...input,
             id: randomUUID(),
-            ...input,
         };
 
-        return cityRepository.save(city);
+        return cityRepository.create(city);
     }
 
-    update(id: string, input: CityInput): City {
-        const existingCity = this.findById(id);
-
-        const updatedCity: City = {
-            ...existingCity,
+    async update(id: string, input: CityInput): Promise<City> {
+        const city = await cityRepository.update({
             ...input,
-        };
+            id,
+        });
 
-        return cityRepository.save(updatedCity);
+        if (!city) {
+            throw notFound();
+        }
+
+        return city;
     }
 
-    delete(id: string): void {
-        this.findById(id);
+    async delete(id: string): Promise<void> {
+        const deleted = await cityRepository.delete(id);
 
-        cityRepository.delete(id);
+        if (!deleted) {
+            throw notFound();
+        }
     }
 }
 

@@ -1,69 +1,140 @@
-import { readFileSync } from "node:fs";
+import { getPool } from "../config/database.js";
+import type { City, CityListQuery } from "../types/city.js";
 
-import type { City } from "../types/city.js";
+const fields = "id, name, country, timezone, category, description";
 
-import { validateCityInput } from "../utils/validation.js";
+function sortColumn(sort: CityListQuery["sort"]): string {
+    switch (sort) {
+        case "country":
+            return "country";
 
-function loadInitialCities(): City[] {
-    const file = new URL("../../data/cities.json", import.meta.url);
+        case "timezone":
+            return "timezone";
 
-    const content = readFileSync(file, "utf-8");
-
-    const data: unknown = JSON.parse(content);
-
-    if (!Array.isArray(data)) {
-        throw new Error("Invalid initial cities data.");
+        default:
+            return "name";
     }
+}
 
-    const items: unknown[] = data;
-
-    const cities = items.map((item): City => {
-        if (
-            typeof item !== "object" ||
-            item === null ||
-            !("id" in item) ||
-            typeof item.id !== "string" ||
-            !item.id.trim()
-        ) {
-            throw new Error("Invalid city identifier.");
-        }
-
-        return {
-            id: item.id,
-            ...validateCityInput(item),
-        };
-    });
-
-    const identifiers = new Set(cities.map((city) => city.id));
-
-    if (identifiers.size !== cities.length) {
-        throw new Error("Duplicate city identifiers.");
-    }
-
-    return cities;
+interface CityPage {
+    data: City[];
+    total: number;
 }
 
 class CityRepository {
-    private readonly cities = new Map<string, City>(
-        loadInitialCities().map((city): [string, City] => [city.id, city]),
-    );
+    async findAll(query: CityListQuery): Promise<CityPage> {
+        const column = sortColumn(query.sort);
 
-    findAll(): City[] {
-        return Array.from(this.cities.values());
+        const direction = query.order === "desc" ? "DESC" : "ASC";
+
+        const category = query.category === "all" ? null : (query.category ?? null);
+
+        const offset = (query.page - 1) * query.limit;
+
+        const result = await getPool().query<CityPage>(
+            `WITH filtered AS NOT MATERIALIZED (
+                SELECT ${fields}
+                FROM cities
+                WHERE ($1::text IS NULL OR category = $1)
+                  AND (
+                    $2::text = '' OR
+                    strpos(
+                        lower(concat_ws(
+                            ' ',
+                            name,
+                            country,
+                            timezone,
+                            description,
+                            category
+                        )),
+                        lower($2)
+                    ) > 0
+                  )
+            ), page_rows AS (
+                SELECT *
+                FROM filtered
+                ORDER BY lower(${column}) ${direction}, id ASC
+                LIMIT $3 OFFSET $4
+            )
+            SELECT
+                (SELECT count(*)::int FROM filtered) AS total,
+                COALESCE(
+                    (
+                        SELECT json_agg(
+                            p ORDER BY lower(p.${column}) ${direction}, p.id ASC
+                        )
+                        FROM page_rows p
+                    ),
+                    '[]'::json
+                ) AS data`,
+            [category, query.search?.trim() ?? "", query.limit, offset],
+        );
+
+        return (
+            result.rows[0] ?? {
+                data: [],
+                total: 0,
+            }
+        );
     }
 
-    findById(id: string): City | undefined {
-        return this.cities.get(id);
+    async findById(id: string): Promise<City | undefined> {
+        const result = await getPool().query<City>(
+            `SELECT ${fields}
+             FROM cities
+             WHERE id = $1`,
+            [id],
+        );
+
+        return result.rows[0];
     }
 
-    save(city: City): City {
-        this.cities.set(city.id, city);
+    async create(city: City): Promise<City> {
+        const result = await getPool().query<City>(
+            `INSERT INTO cities (
+                id,
+                name,
+                country,
+                timezone,
+                category,
+                description
+            )
+            VALUES ($1, $2, $3, $4, $5, $6)
+            RETURNING ${fields}`,
+            [city.id, city.name, city.country, city.timezone, city.category, city.description],
+        );
 
-        return city;
+        const created = result.rows[0];
+
+        if (!created) {
+            throw new Error("City insert returned no row.");
+        }
+
+        return created;
     }
 
-    delete(id: string): boolean {
-        return this.cities.delete(id);
+    async update(city: City): Promise<City | undefined> {
+        const result = await getPool().query<City>(
+            `UPDATE cities
+             SET
+                name = $2,
+                country = $3,
+                timezone = $4,
+                category = $5,
+                description = $6,
+                updated_at = NOW()
+             WHERE id = $1
+             RETURNING ${fields}`,
+            [city.id, city.name, city.country, city.timezone, city.category, city.description],
+        );
+
+        return result.rows[0];
+    }
+
+    async delete(id: string): Promise<boolean> {
+        const result = await getPool().query("DELETE FROM cities WHERE id = $1", [id]);
+
+        return (result.rowCount ?? 0) > 0;
     }
 }
 

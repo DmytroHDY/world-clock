@@ -18,26 +18,26 @@ function getCityId(id: unknown): string {
     return id;
 }
 
-export function getCities(req: Request, res: Response): void {
+export async function getCities(req: Request, res: Response): Promise<void> {
     const query = validateListQuery(req.query);
 
-    const result = cityService.findAll(query);
+    const result = await cityService.findAll(query);
 
     res.status(200).json(result);
 }
 
-export function getCityById(req: Request, res: Response): void {
+export async function getCityById(req: Request, res: Response): Promise<void> {
     const id = getCityId(req.params.id);
 
-    const city = cityService.findById(id);
+    const city = await cityService.findById(id);
 
     res.status(200).json({
         data: city,
     });
 }
 
-export function createCity(req: CityBodyRequest, res: Response): void {
-    const city = cityService.create(req.body);
+export async function createCity(req: CityBodyRequest, res: Response): Promise<void> {
+    const city = await cityService.create(req.body);
 
     res.location(`/api/v1/cities/${city.id}`);
 
@@ -46,20 +46,20 @@ export function createCity(req: CityBodyRequest, res: Response): void {
     });
 }
 
-export function updateCity(req: CityBodyRequest, res: Response): void {
+export async function updateCity(req: CityBodyRequest, res: Response): Promise<void> {
     const id = getCityId(req.params.id);
 
-    const city = cityService.update(id, req.body);
+    const city = await cityService.update(id, req.body);
 
     res.status(200).json({
         data: city,
     });
 }
 
-export function deleteCity(req: Request, res: Response): void {
+export async function deleteCity(req: Request, res: Response): Promise<void> {
     const id = getCityId(req.params.id);
 
-    cityService.delete(id);
+    await cityService.delete(id);
 
     res.status(204).end();
 }
