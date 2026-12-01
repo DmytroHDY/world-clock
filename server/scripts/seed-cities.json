@@ -1,0 +1,226 @@
+[
+    {
+        "id": "prague",
+        "name": "Прага",
+        "country": "Чехія",
+        "timezone": "Europe/Prague",
+        "category": "europe",
+        "description": "Прага - місто у часовому поясі Europe/Prague."
+    },
+    {
+        "id": "berlin",
+        "name": "Берлін",
+        "country": "Німеччина",
+        "timezone": "Europe/Berlin",
+        "category": "europe",
+        "description": "Берлін - місто у часовому поясі Europe/Berlin."
+    },
+    {
+        "id": "rome",
+        "name": "Рим",
+        "country": "Італія",
+        "timezone": "Europe/Rome",
+        "category": "europe",
+        "description": "Рим - місто у часовому поясі Europe/Rome."
+    },
+    {
+        "id": "madrid",
+        "name": "Мадрид",
+        "country": "Іспанія",
+        "timezone": "Europe/Madrid",
+        "category": "europe",
+        "description": "Мадрид - місто у часовому поясі Europe/Madrid."
+    },
+    {
+        "id": "lisbon",
+        "name": "Лісабон",
+        "country": "Португалія",
+        "timezone": "Europe/Lisbon",
+        "category": "europe",
+        "description": "Лісабон - місто у часовому поясі Europe/Lisbon."
+    },
+    {
+        "id": "warsaw",
+        "name": "Варшава",
+        "country": "Польща",
+        "timezone": "Europe/Warsaw",
+        "category": "europe",
+        "description": "Варшава - місто у часовому поясі Europe/Warsaw."
+    },
+    {
+        "id": "oslo",
+        "name": "Осло",
+        "country": "Норвегія",
+        "timezone": "Europe/Oslo",
+        "category": "europe",
+        "description": "Осло - місто у часовому поясі Europe/Oslo."
+    },
+    {
+        "id": "helsinki",
+        "name": "Гельсінкі",
+        "country": "Фінляндія",
+        "timezone": "Europe/Helsinki",
+        "category": "europe",
+        "description": "Гельсінкі - місто у часовому поясі Europe/Helsinki."
+    },
+    {
+        "id": "athens",
+        "name": "Афіни",
+        "country": "Греція",
+        "timezone": "Europe/Athens",
+        "category": "europe",
+        "description": "Афіни - місто у часовому поясі Europe/Athens."
+    },
+    {
+        "id": "stockholm",
+        "name": "Стокгольм",
+        "country": "Швеція",
+        "timezone": "Europe/Stockholm",
+        "category": "europe",
+        "description": "Стокгольм - місто у часовому поясі Europe/Stockholm."
+    },
+    {
+        "id": "amsterdam",
+        "name": "Амстердам",
+        "country": "Нідерланди",
+        "timezone": "Europe/Amsterdam",
+        "category": "europe",
+        "description": "Амстердам - місто у часовому поясі Europe/Amsterdam."
+    },
+    {
+        "id": "brussels",
+        "name": "Брюссель",
+        "country": "Бельгія",
+        "timezone": "Europe/Brussels",
+        "category": "europe",
+        "description": "Брюссель - місто у часовому поясі Europe/Brussels."
+    },
+    {
+        "id": "toronto",
+        "name": "Торонто",
+        "country": "Канада",
+        "timezone": "America/Toronto",
+        "category": "america",
+        "description": "Торонто - місто у часовому поясі America/Toronto."
+    },
+    {
+        "id": "vancouver",
+        "name": "Ванкувер",
+        "country": "Канада",
+        "timezone": "America/Vancouver",
+        "category": "america",
+        "description": "Ванкувер - місто у часовому поясі America/Vancouver."
+    },
+    {
+        "id": "chicago",
+        "name": "Чикаго",
+        "country": "США",
+        "timezone": "America/Chicago",
+        "category": "america",
+        "description": "Чикаго - місто у часовому поясі America/Chicago."
+    },
+    {
+        "id": "mexico-city",
+        "name": "Мехіко",
+        "country": "Мексика",
+        "timezone": "America/Mexico_City",
+        "category": "america",
+        "description": "Мехіко - місто у часовому поясі America/Mexico_City."
+    },
+    {
+        "id": "sao-paulo",
+        "name": "Сан-Паулу",
+        "country": "Бразилія",
+        "timezone": "America/Sao_Paulo",
+        "category": "america",
+        "description": "Сан-Паулу - місто у часовому поясі America/Sao_Paulo."
+    },
+    {
+        "id": "buenos-aires",
+        "name": "Буенос-Айрес",
+        "country": "Аргентина",
+        "timezone": "America/Argentina/Buenos_Aires",
+        "category": "america",
+        "description": "Буенос-Айрес - місто у часовому поясі America/Argentina/Buenos_Aires."
+    },
+    {
+        "id": "seoul",
+        "name": "Сеул",
+        "country": "Південна Корея",
+        "timezone": "Asia/Seoul",
+        "category": "asia",
+        "description": "Сеул - місто у часовому поясі Asia/Seoul."
+    },
+    {
+        "id": "singapore",
+        "name": "Сінгапур",
+        "country": "Сінгапур",
+        "timezone": "Asia/Singapore",
+        "category": "asia",
+        "description": "Сінгапур - місто у часовому поясі Asia/Singapore."
+    },
+    {
+        "id": "bangkok",
+        "name": "Бангкок",
+        "country": "Таїланд",
+        "timezone": "Asia/Bangkok",
+        "category": "asia",
+        "description": "Бангкок - місто у часовому поясі Asia/Bangkok."
+    },
+    {
+        "id": "dubai",
+        "name": "Дубай",
+        "country": "ОАЕ",
+        "timezone": "Asia/Dubai",
+        "category": "asia",
+        "description": "Дубай - місто у часовому поясі Asia/Dubai."
+    },
+    {
+        "id": "delhi",
+        "name": "Делі",
+        "country": "Індія",
+        "timezone": "Asia/Kolkata",
+        "category": "asia",
+        "description": "Делі - місто у часовому поясі Asia/Kolkata."
+    },
+    {
+        "id": "taipei",
+        "name": "Тайбей",
+        "country": "Тайвань",
+        "timezone": "Asia/Taipei",
+        "category": "asia",
+        "description": "Тайбей - місто у часовому поясі Asia/Taipei."
+    },
+    {
+        "id": "melbourne",
+        "name": "Мельбурн",
+        "country": "Австралія",
+        "timezone": "Australia/Melbourne",
+        "category": "oceania",
+        "description": "Мельбурн - місто у часовому поясі Australia/Melbourne."
+    },
+    {
+        "id": "perth",
+        "name": "Перт",
+        "country": "Австралія",
+        "timezone": "Australia/Perth",
+        "category": "oceania",
+        "description": "Перт - місто у часовому поясі Australia/Perth."
+    },
+    {
+        "id": "auckland",
+        "name": "Окленд",
+        "country": "Нова Зеландія",
+        "timezone": "Pacific/Auckland",
+        "category": "oceania",
+        "description": "Окленд - місто у часовому поясі Pacific/Auckland."
+    },
+    {
+        "id": "wellington",
+        "name": "Веллінгтон",
+        "country": "Нова Зеландія",
+        "timezone": "Pacific/Auckland",
+        "category": "oceania",
+        "description": "Веллінгтон - місто у часовому поясі Pacific/Auckland."
+    }
+]
