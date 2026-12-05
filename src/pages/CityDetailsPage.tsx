@@ -1,18 +1,32 @@
 import { Link, useParams } from "react-router-dom";
 
 import Clock from "../components/Clock";
-import { useClock } from "../hooks/useClock";
 
-import { categoryNames, type City, type LoadingState } from "../types/city";
+import CityAdminActions from "../components/CityAdminActions";
+
+import { useClock } from "../hooks/useClock";
+import { useAuth } from "../hooks/useAuth";
+
+import { categoryNames, type City, type CityFormData, type LoadingState } from "../types/city";
 
 import NotFoundPage from "./NotFoundPage";
 
 interface CityDetailsPageProps {
     state: LoadingState<City[]>;
+
+    onUpdateCity: (id: string, input: CityFormData) => Promise<void>;
+
+    onDeleteCity: (id: string) => Promise<void>;
 }
 
-export default function CityDetailsPage({ state }: CityDetailsPageProps) {
+export default function CityDetailsPage({
+    state,
+    onUpdateCity,
+    onDeleteCity,
+}: CityDetailsPageProps) {
     const { id } = useParams<{ id: string }>();
+
+    const { isAdmin } = useAuth();
 
     const now = useClock();
 
@@ -69,6 +83,15 @@ export default function CityDetailsPage({ state }: CityDetailsPageProps) {
 
                 <p>{city.description}</p>
             </section>
+
+            {isAdmin && (
+                <CityAdminActions
+                    key={city.id}
+                    city={city}
+                    onUpdate={onUpdateCity}
+                    onDelete={onDeleteCity}
+                />
+            )}
         </main>
     );
 }

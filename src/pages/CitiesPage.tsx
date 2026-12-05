@@ -1,11 +1,14 @@
 import { useState } from "react";
 
+import { Link } from "react-router-dom";
+
 import CityFilters from "../components/CityFilters";
 import CityList from "../components/CityList";
 import CityModal from "../components/CityModal";
 import CityForm from "../components/CityForm";
 
 import { useClock } from "../hooks/useClock";
+import { useAuth } from "../hooks/useAuth";
 
 import {
     categoryNames,
@@ -21,6 +24,8 @@ interface CitiesPageProps {
 }
 
 export default function CitiesPage({ state, onAddCity }: CitiesPageProps) {
+    const { isAdmin } = useAuth();
+
     const [search, setSearch] = useState("");
 
     const [region, setRegion] = useState<RegionFilter>("all");
@@ -111,17 +116,28 @@ export default function CitiesPage({ state, onAddCity }: CitiesPageProps) {
                 )}
             </section>
 
-            {state.status === "success" && (
+            {state.status === "success" && isAdmin && (
                 <section className="content-section" aria-labelledby="add-city-title">
                     <h2 id="add-city-title">Додати нове місто</h2>
 
                     <p>
                         Заповніть форму, щоб додати місто до каталогу World Clock. Нові записи
-                        зберігаються в базі даних PostgreSQL та залишаються доступними після
-                        перезапуску сервера.
+                        зберігаються у PostgreSQL.
                     </p>
 
                     <CityForm onAdd={handleAddCity} />
+                </section>
+            )}
+
+            {state.status === "success" && !isAdmin && (
+                <section className="content-section">
+                    <h2>Керування каталогом</h2>
+
+                    <p>Додавання та редагування міст доступне лише адміністратору.</p>
+
+                    <Link className="primary-button" to="/login">
+                        Увійти як адміністратор
+                    </Link>
                 </section>
             )}
 
