@@ -1,9 +1,11 @@
 import express from "express";
-import cors from "cors";
+import helmet from "helmet";
 
 import { config } from "./config/env.js";
+import { corsMiddleware } from "./config/cors.js";
 
 import cityRoutes from "./routes/city.routes.js";
+import { authRouter } from "./routes/auth.routes.js";
 
 import { requestLogger } from "./middleware/logger.middleware.js";
 
@@ -17,23 +19,18 @@ app.disable("x-powered-by");
 
 app.set("trust proxy", config.trustProxy);
 
-app.use(requestLogger);
+app.use(helmet());
 
-app.use(
-    cors({
-        origin: config.allowedOrigins,
-        methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allowedHeaders: ["Content-Type"],
-        exposedHeaders: ["Location"],
-    }),
-);
+app.use(corsMiddleware);
+
+app.use(requestLogger);
 
 app.use("/api/v1", apiRateLimiter);
 
 app.use(
     express.json({
         limit: "100kb",
-        strict: false,
+        strict: true,
     }),
 );
 
@@ -43,6 +40,8 @@ app.get("/health", (_req, res) => {
         service: "world-clock-api",
     });
 });
+
+app.use("/api/v1/auth", authRouter);
 
 app.use("/api/v1/cities", cityRoutes);
 
