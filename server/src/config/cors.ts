@@ -46,6 +46,8 @@ export const corsMiddleware = cors({
 
     allowedHeaders: ["Content-Type", "Authorization"],
 
+    exposedHeaders: ["Location"],
+
     credentials: false,
 
     maxAge: 600,
