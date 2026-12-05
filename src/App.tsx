@@ -3,6 +3,10 @@ import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 
 import HomePage from "./pages/HomePage";
+
+import { useCities } from "./hooks/useCities";
+import { lazy, Suspense } from "react";
+
 const CitiesPage = lazy(() => import("./pages/CitiesPage"));
 
 const CityDetailsPage = lazy(() => import("./pages/CityDetailsPage"));
@@ -13,8 +17,6 @@ const LoginPage = lazy(() => import("./pages/LoginPage"));
 
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
-import { useCities } from "./hooks/useCities";
-import { lazy, Suspense } from "react";
 
 export default function App() {
     const { state, addCity, editCity, removeCity } = useCities();
