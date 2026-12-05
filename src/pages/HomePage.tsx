@@ -1,7 +1,11 @@
 import { useState } from "react";
 
 import Clock from "../components/Clock";
+
 import { useClock } from "../hooks/useClock";
+
+import { worldImage } from "../assets/world-timezones";
+
 import type { City, LoadingState } from "../types/city";
 
 interface HomePageProps {
@@ -75,10 +79,15 @@ export default function HomePage({ state }: HomePageProps) {
 
                 <ul>
                     <li>Перегляд поточного часу та дати.</li>
+
                     <li>Вибір міста зі списку.</li>
+
                     <li>Автоматичне оновлення часу щосекунди.</li>
+
                     <li>Пошук та фільтрація міст.</li>
-                    <li>Додавання нових міст до каталогу.</li>
+
+                    <li>Керування каталогом міст адміністратором.</li>
+
                     <li>Перегляд детальної інформації про місто.</li>
                 </ul>
             </section>
@@ -88,10 +97,12 @@ export default function HomePage({ state }: HomePageProps) {
 
                 <figure className="project-figure">
                     <img
-                        src={`${import.meta.env.BASE_URL}images/world-timezones.png`}
+                        src={`${import.meta.env.BASE_URL}${worldImage.src}`}
                         alt="Ілюстрація Землі з годинниками, що показують час у різних часових поясах"
-                        width={600}
+                        width={worldImage.width}
+                        height={worldImage.height}
                         loading="lazy"
+                        decoding="async"
                     />
 
                     <figcaption>
