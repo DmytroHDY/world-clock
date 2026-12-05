@@ -1,5 +1,8 @@
 import { useEffect, useRef } from "react";
+
 import { NavLink } from "react-router-dom";
+
+import AuthNav from "./AuthNav";
 
 interface SidebarProps {
     open: boolean;
@@ -56,6 +59,10 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                             <NavLink to="/contact" onClick={onClose}>
                                 Зворотний зв'язок
                             </NavLink>
+                        </li>
+
+                        <li>
+                            <AuthNav onNavigate={onClose} />
                         </li>
                     </ul>
                 </nav>

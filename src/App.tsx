@@ -3,29 +3,59 @@ import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 
 import HomePage from "./pages/HomePage";
-import CitiesPage from "./pages/CitiesPage";
-import CityDetailsPage from "./pages/CityDetailsPage";
-import ContactPage from "./pages/ContactPage";
-import NotFoundPage from "./pages/NotFoundPage";
+const CitiesPage = lazy(() => import("./pages/CitiesPage"));
+
+const CityDetailsPage = lazy(() => import("./pages/CityDetailsPage"));
+
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 import { useCities } from "./hooks/useCities";
+import { lazy, Suspense } from "react";
 
 export default function App() {
-    const { state, addCity } = useCities();
+    const { state, addCity, editCity, removeCity } = useCities();
 
     return (
         <Layout>
-            <Routes>
-                <Route path="/" element={<HomePage state={state} />} />
+            <Suspense
+                fallback={
+                    <main className="content-main">
+                        <p className="loading-message" role="status">
+                            Завантаження сторінки...
+                        </p>
+                    </main>
+                }
+            >
+                <Routes>
+                    <Route path="/" element={<HomePage state={state} />} />
 
-                <Route path="/cities" element={<CitiesPage state={state} onAddCity={addCity} />} />
+                    <Route path="/login" element={<LoginPage />} />
 
-                <Route path="/cities/:id" element={<CityDetailsPage state={state} />} />
+                    <Route
+                        path="/cities"
+                        element={<CitiesPage state={state} onAddCity={addCity} />}
+                    />
 
-                <Route path="/contact" element={<ContactPage />} />
+                    <Route
+                        path="/cities/:id"
+                        element={
+                            <CityDetailsPage
+                                state={state}
+                                onUpdateCity={editCity}
+                                onDeleteCity={removeCity}
+                            />
+                        }
+                    />
 
-                <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+                    <Route path="/contact" element={<ContactPage />} />
+
+                    <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+            </Suspense>
         </Layout>
     );
 }

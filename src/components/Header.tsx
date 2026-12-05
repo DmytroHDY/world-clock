@@ -1,7 +1,10 @@
 import type { Ref } from "react";
+
 import { Link, NavLink } from "react-router-dom";
 
 import type { Theme } from "../types/city";
+
+import AuthNav from "./AuthNav";
 
 interface HeaderProps {
     theme: Theme;
@@ -40,6 +43,10 @@ export default function Header({
 
                     <li>
                         <NavLink to="/contact">Зворотний зв'язок</NavLink>
+                    </li>
+
+                    <li>
+                        <AuthNav />
                     </li>
                 </ul>
             </nav>
