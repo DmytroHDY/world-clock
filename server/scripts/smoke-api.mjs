@@ -1,4 +1,4 @@
-/* global process, fetch, AbortSignal, console */
+/* global fetch, AbortSignal */
 
 import assert from "node:assert/strict";
 import process from "node:process";

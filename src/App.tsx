@@ -17,7 +17,6 @@ const LoginPage = lazy(() => import("./pages/LoginPage"));
 
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
-
 export default function App() {
     const { state, addCity, editCity, removeCity } = useCities();
 
